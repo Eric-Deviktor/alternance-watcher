@@ -21,7 +21,7 @@ main.
      bas).
 2. **Il garde une offre** seulement si son titre parle d'alternance ou d'apprentissage, d'un métier
    visé (développement, logiciel, data, IA, DevOps, cloud, cyber, informatique…), et si elle est en
-   Île-de-France. Une offre sans lieu précis est gardée. Il écarte les stages, les CDI, et les
+   Île-de-France. Une offre sans lieu précis n'est gardée que si son titre est en français (« alternance », « apprenti(e) »…) : un « apprenticeship » sans lieu est presque toujours au Royaume-Uni, aux États-Unis ou en Suisse. Il écarte les stages, les CDI, et les
    « offres » des écoles qui vendent en fait une formation (`excluded_tenants`).
 3. **Il range chaque offre dans une piste** : IA / FDE, Dev, DevOps ou DevSecOps.
 4. **Il se souvient** des offres déjà vues (`state/seen.json`) et ne prévient que des nouvelles.

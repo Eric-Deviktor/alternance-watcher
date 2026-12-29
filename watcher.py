@@ -105,15 +105,19 @@ def verdict(offer: Offer, config: dict) -> str | None:
         return "stage, CDI ou autre"
     if not has_any(title, config["job_words"]):
         return "autre métier"
-    if not in_ile_de_france(offer.place, config):
+    place = norm(offer.place)
+    if place.strip() in ("", "none") or re.search(r"\b\d+ (locations|lieux|sites)\b", place):
+        # Sans lieu précis, seule une annonce en français est sans doute en France : un « apprentice » ou un
+        # « apprenticeship » sans lieu est presque toujours au Royaume-Uni, aux États-Unis ou en Suisse.
+        if not config.get("keep_unknown_place", True) or not has_any(title, config["french_contract_words"]):
+            return "lieu inconnu, sans doute hors de France"
+    elif not in_ile_de_france(offer.place, config):
         return "hors Île-de-France"
     return None
 
 
 def in_ile_de_france(place: str, config: dict) -> bool:
     text = norm(place)
-    if text.strip() in ("", "none") or re.search(r"\b\d+ (locations|lieux|sites)\b", text):
-        return config.get("keep_unknown_place", True)
     if any(norm(p).strip() in text for p in config["places"]):
         return True
     return any(re.search(rf"\b{code}\d{{3}}\b", text) for code in config["idf_postcodes"])

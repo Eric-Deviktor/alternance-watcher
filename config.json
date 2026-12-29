@@ -23,6 +23,7 @@
   "places": ["paris", "ile-de-france", "ile de france", "idf", "la defense", "courbevoie", "puteaux", "nanterre", "boulogne", "issy", "neuilly", "levallois", "clichy", "rueil", "suresnes", "saint-cloud", "meudon", "velizy", "versailles", "guyancourt", "saint-quentin-en-yvelines", "elancourt", "trappes", "plaisir", "massy", "palaiseau", "saclay", "orsay", "les ulis", "evry", "corbeil", "saint-denis", "saint-ouen", "montreuil", "noisy", "bobigny", "aubervilliers", "pantin", "ivry", "vitry", "creteil", "villejuif", "fontenay", "vincennes", "rungis", "orly", "noisiel", "marne-la-vallee", "cergy", "argenteuil", "roissy", "gennevilliers", "colombes", "asnieres", "chatillon", "montrouge", "malakoff", "clamart", "antony", "elancourt", "le plessis-robinson", "sucy"],
   "idf_postcodes": ["75", "77", "78", "91", "92", "93", "94", "95"],
   "keep_unknown_place": true,
+  "french_contract_words": ["alternan", " apprenti ", "apprenti(e)", "apprenti.e", "apprentie", " apprentis ", "apprentissage", "contrat pro", "contrat de professionnalisation"],
 
   "excluded_tenants": ["galileo"],
 
