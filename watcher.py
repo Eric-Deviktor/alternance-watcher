@@ -106,21 +106,15 @@ def verdict(offer: Offer, config: dict) -> str | None:
     if not has_any(title, config["job_words"]):
         return "autre métier"
     place = norm(offer.place)
-    if place.strip() in ("", "none") or re.search(r"\b\d+ (locations|lieux|sites)\b", place):
-        # Sans lieu précis, seule une annonce en français est sans doute en France : un « apprentice » ou un
-        # « apprenticeship » sans lieu est presque toujours au Royaume-Uni, aux États-Unis ou en Suisse.
-        if not config.get("keep_unknown_place", True) or not has_any(title, config["french_contract_words"]):
-            return "lieu inconnu, sans doute hors de France"
-    elif not in_ile_de_france(offer.place, config):
-        return "hors Île-de-France"
+    if has_any(place, config["foreign_places"]):
+        return "hors de France"
+    if not has_any(place, config["french_places"]) and not re.search(r"\b\d{5}\b", place):
+        # Lieu inconnu (« 2 Locations », vide) ou ville sans pays : seule une annonce en français est sans doute en
+        # France. Un « apprentice » ou un « apprenticeship » sans pays est presque toujours au Royaume-Uni, aux
+        # États-Unis ou en Suisse.
+        if not has_any(title, config["french_contract_words"]):
+            return "sans doute hors de France"
     return None
-
-
-def in_ile_de_france(place: str, config: dict) -> bool:
-    text = norm(place)
-    if any(norm(p).strip() in text for p in config["places"]):
-        return True
-    return any(re.search(rf"\b{code}\d{{3}}\b", text) for code in config["idf_postcodes"])
 
 
 # --- HTTP --------------------------------------------------------------------------------------
@@ -192,10 +186,10 @@ def place_from_path(path: str) -> str:
 
 
 def la_bonne_alternance(config: dict, token: str) -> list[Offer]:
-    """Les offres de La bonne alternance en Île-de-France, pour les métiers de config.json (codes ROME)."""
+    """Les offres de La bonne alternance, pour les métiers de config.json (codes ROME), dans toute la France."""
     lba = config["lba"]
     params = [("romes", ",".join(lba["romes"])), ("target_diploma_level", lba["target_diploma_level"])]
-    params += [("departements", d) for d in lba["departements"]]
+    params += [("departements", d) for d in lba["departements"]]  # vide : toute la France
     page = request(f"{lba['url']}?{urllib.parse.urlencode(params)}", headers={"Authorization": f"Bearer {token}"})
     offers = []
     for job in page.get("jobs") or []:

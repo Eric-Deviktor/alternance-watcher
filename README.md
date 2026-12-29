@@ -5,7 +5,7 @@ notification sur mon téléphone quelques minutes après leur publication, pour 
 premiers.
 
 Je cherche une alternance de 24 mois à partir de septembre 2027 (rythme 2 semaines école,
-2 semaines entreprise, ESIEA), en Île-de-France : IA et Forward Deployed Engineer, développement
+2 semaines entreprise, ESIEA), partout en France : IA et Forward Deployed Engineer, développement
 full-stack, DevOps et cloud, DevSecOps.
 
 **Il ne postule jamais tout seul.** Il trouve, trie et prévient ; la candidature reste à faire à la
@@ -21,8 +21,12 @@ main.
      bas).
 2. **Il garde une offre** seulement si son titre parle d'alternance ou d'apprentissage, d'un métier
    visé (développement, logiciel, data, IA, DevOps, cloud, cyber, informatique…), et si elle est en
-   Île-de-France. Une offre sans lieu précis n'est gardée que si son titre est en français (« alternance », « apprenti(e) »…) : un « apprenticeship » sans lieu est presque toujours au Royaume-Uni, aux États-Unis ou en Suisse. Il écarte les stages, les CDI, et les
-   « offres » des écoles qui vendent en fait une formation (`excluded_tenants`).
+   France : son lieu dit « France », donne un code postal ou une ville française connue
+   (`french_places`). Une offre à l'étranger (`foreign_places`) est écartée. Une offre sans lieu
+   précis, ou avec une ville inconnue, n'est gardée que si son titre est en français
+   (« alternance », « apprenti(e) »…) : un « apprenticeship » sans pays est presque toujours au
+   Royaume-Uni, aux États-Unis ou en Suisse. Il écarte aussi les stages, les CDI, et les « offres »
+   des écoles qui vendent en fait une formation (`excluded_tenants`).
 3. **Il range chaque offre dans une piste** : IA / FDE, Dev, DevOps ou DevSecOps.
 4. **Il se souvient** des offres déjà vues (`state/seen.json`) et ne prévient que des nouvelles.
 5. **Il envoie une notification** par nouvelle offre, avec un bouton qui ouvre l'annonce, et ajoute
@@ -128,7 +132,8 @@ Une espace au début ou à la fin d'un mot veut dire « mot entier » (`" ia "` 
 ## La bonne alternance
 
 L'API de l'État regroupe les offres de La bonne alternance, de France Travail et de leurs
-partenaires. Le watcher l'interroge pour l'Île-de-France et les métiers de l'informatique (codes
+partenaires. Le watcher l'interroge pour toute la France (`departements` vide ; `["75", "92"]` le limiterait à
+ces départements) et les métiers de l'informatique (codes
 ROME M1801, M1802, M1805, M1806, M1810), niveau bac+5.
 
 Il faut un jeton : créer un compte sur

@@ -20,16 +20,15 @@
   "job_words": ["developpeu", "developer", "software", "logiciel", "full stack", "fullstack", "full-stack", "back-end", "backend", "front-end", "frontend", "data", " ia ", "ia/", "(ia)", " ai ", "ai/", "intelligence artificielle", "machine learning", "llm", "genai", "devops", "devsecops", "cloud", "sre", "site reliability", "cyber", "securite informatique", "securite des systemes", "securite applicative", "systemes d'information", " si ", "dsi", "informatique", " it ", "reseau", "infrastructure", "platform", "plateforme", "automatisation", "test logiciel", "qa ", "forward deployed", "solutions engineer"],
   "excluded_words": ["stage", "stagiaire", "internship", "intern ", "masterarbeit", "werkstudent", "cdi", "cdd", "vie ", "v.i.e", "qse", "hse", "qhse"],
 
-  "places": ["paris", "ile-de-france", "ile de france", "idf", "la defense", "courbevoie", "puteaux", "nanterre", "boulogne", "issy", "neuilly", "levallois", "clichy", "rueil", "suresnes", "saint-cloud", "meudon", "velizy", "versailles", "guyancourt", "saint-quentin-en-yvelines", "elancourt", "trappes", "plaisir", "massy", "palaiseau", "saclay", "orsay", "les ulis", "evry", "corbeil", "saint-denis", "saint-ouen", "montreuil", "noisy", "bobigny", "aubervilliers", "pantin", "ivry", "vitry", "creteil", "villejuif", "fontenay", "vincennes", "rungis", "orly", "noisiel", "marne-la-vallee", "cergy", "argenteuil", "roissy", "gennevilliers", "colombes", "asnieres", "chatillon", "montrouge", "malakoff", "clamart", "antony", "elancourt", "le plessis-robinson", "sucy"],
-  "idf_postcodes": ["75", "77", "78", "91", "92", "93", "94", "95"],
-  "keep_unknown_place": true,
+  "french_places": ["france", "paris", "ile-de-france", "ile de france", "la defense", "courbevoie", "puteaux", "nanterre", "boulogne-billancourt", "issy-les-moulineaux", "levallois", "rueil-malmaison", "suresnes", "velizy", "versailles", "guyancourt", "elancourt", "massy", "palaiseau", "saclay", "les ulis", "evry", "saint-denis", "saint-ouen", "montreuil", "creteil", "ivry-sur-seine", "vitry-sur-seine", "fontenay-sous-bois", "noisiel", "cergy", "gennevilliers", "chatillon", "montrouge", "lyon", "villeurbanne", "marseille", "aix-en-provence", "toulouse", "blagnac", "colomiers", "bordeaux", "merignac", "nantes", "saint-nazaire", "rennes", "lille", "villeneuve-d'ascq", "strasbourg", "grenoble", "nice", "sophia antipolis", "valbonne", "cannes", "montpellier", "nancy", "metz", "reims", "rouen", "le havre", "caen", "brest", "angers", "tours", "orleans", "dijon", "clermont-ferrand", "limoges", "poitiers", "besancon", "mulhouse", "pau", "toulon", "la ciotat", "gemenos", "etaples", "annemasse", "amiens", "le mans", "chateaudun", "pierrelatte", "aramon", "le trait", "belfort", "elbeuf"],
+  "foreign_places": ["belgique", "belgium", "bruxelles", "brussels", "suisse", "switzerland", "zurich", "geneve", "lausanne", "luxembourg", "canada", "montreal", "quebec", "maroc", "morocco", "casablanca", "tunisie", "tunis", "germany", "deutschland", "united kingdom", "england", "scotland", "ireland", "united states", " usa ", "spain", "espana", "italy", "italia", "india", "poland", "netherlands", "portugal"],
   "french_contract_words": ["alternan", " apprenti ", "apprenti(e)", "apprenti.e", "apprentie", " apprentis ", "apprentissage", "contrat pro", "contrat de professionnalisation"],
 
   "excluded_tenants": ["galileo"],
 
   "lba": {
     "url": "https://api.apprentissage.beta.gouv.fr/api/job/v1/search",
-    "departements": ["75", "77", "78", "91", "92", "93", "94", "95"],
+    "departements": [],
     "romes": ["M1805", "M1806", "M1810", "M1802", "M1801"],
     "target_diploma_level": "7"
   },
