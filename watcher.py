@@ -162,7 +162,7 @@ def workday(site: dict, config: dict) -> list[Offer]:
     for term in config["search_terms"]:
         offset = 0
         while offset < config["max_results_per_search"]:
-            page = request(api, data={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
+            page = request(api, data={"appliedFacets": site.get("facets", {}), "limit": 20, "offset": offset, "searchText": term})
             postings = page.get("jobPostings") or []
             for job in postings:
                 path = job.get("externalPath")

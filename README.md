@@ -117,7 +117,7 @@ https://valeo.wd3.myworkdayjobs.com/fr-FR/Valeo_Jobs/job/...
 { "company": "Valeo", "tenant": "valeo", "site": "Valeo_Jobs", "host": "wd3" }
 ```
 
-Puis `python3 watcher.py --dry-run` pour vérifier qu'elle répond. Beaucoup de grands groupes
+Puis `python3 watcher.py --dry-run` pour vérifier qu'elle répond. Pour un groupe mondial, `facets` limite la recherche à un pays, comme le filtre « Pays » du site : par exemple `"facets": { "locationCountry": ["<identifiant de la France>"] }` pour Accenture. L'identifiant se trouve dans la réponse de l'API, sous `facets`. Beaucoup de grands groupes
 (Orange, BNP Paribas, Société Générale, Capgemini, Safran…) n'utilisent pas Workday : il faudrait
 une source de plus pour chacun.
 

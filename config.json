@@ -7,7 +7,7 @@
     { "company": "Valeo", "tenant": "valeo", "site": "Valeo_Jobs", "host": "wd3" },
     { "company": "RATP", "tenant": "ratp", "site": "RATP_Externe", "host": "wd3" },
     { "company": "Banque de France", "tenant": "bdf", "site": "recrutement-banque-de-france", "host": "wd103" },
-    { "company": "Accenture", "tenant": "accenture", "site": "AccentureCareers", "host": "wd103" },
+    { "company": "Accenture", "tenant": "accenture", "site": "AccentureCareers", "host": "wd103", "facets": { "locationCountry": ["54c5b6971ffb4bf0b116fe7651ec789a"] } },
     { "company": "Hitachi", "tenant": "hitachi", "site": "hitachi", "host": "wd1" },
     { "company": "NVIDIA", "tenant": "nvidia", "site": "NVIDIAExternalCareerSite", "host": "wd5" },
     { "company": "Expanscience", "tenant": "expanscience", "site": "Expanscience_Careers", "host": "wd3" }
