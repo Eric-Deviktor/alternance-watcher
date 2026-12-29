@@ -101,7 +101,7 @@ offres déjà vues passe d'un passage à l'autre par le cache de GitHub Actions.
 ```bash
 crontab -e
 # puis ajouter la ligne :
-*/15 * * * * cd /home/v1kt1n3/alternance-watcher && /usr/bin/python3 watcher.py >> state/cron.log 2>&1
+*/15 * * * * cd ~/alternance-watcher && /usr/bin/python3 watcher.py >> state/cron.log 2>&1
 ```
 
 Ça ne marche que quand l'ordinateur est allumé.
