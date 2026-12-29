@@ -1,0 +1,37 @@
+{
+  "workday": [
+    { "company": "Mondelez", "tenant": "mdlz", "site": "External", "host": "wd3" },
+    { "company": "Thales", "tenant": "thales", "site": "Careers", "host": "wd3" },
+    { "company": "Airbus", "tenant": "ag", "site": "Airbus", "host": "wd3" },
+    { "company": "Sanofi", "tenant": "sanofi", "site": "SanofiCareers", "host": "wd3" },
+    { "company": "Valeo", "tenant": "valeo", "site": "Valeo_Jobs", "host": "wd3" },
+    { "company": "RATP", "tenant": "ratp", "site": "RATP_Externe", "host": "wd3" },
+    { "company": "Banque de France", "tenant": "bdf", "site": "recrutement-banque-de-france", "host": "wd103" },
+    { "company": "Accenture", "tenant": "accenture", "site": "AccentureCareers", "host": "wd103" },
+    { "company": "Hitachi", "tenant": "hitachi", "site": "hitachi", "host": "wd1" },
+    { "company": "NVIDIA", "tenant": "nvidia", "site": "NVIDIAExternalCareerSite", "host": "wd5" },
+    { "company": "Expanscience", "tenant": "expanscience", "site": "Expanscience_Careers", "host": "wd3" }
+  ],
+  "search_terms": ["alternance", "alternant", "apprentissage", "apprenticeship"],
+  "max_results_per_search": 100,
+
+  "contract_words": ["alternance", "alternant", "alternante", "apprenti", "apprentie", "apprentissage", "apprenticeship", "work-study", "work study", "contrat pro", "contrat de professionnalisation"],
+  "not_a_contract": ["apprentissage automatique", "apprentissage profond", "machine learning"],
+  "job_words": ["developpeu", "developer", "software", "logiciel", "full stack", "fullstack", "full-stack", "back-end", "backend", "front-end", "frontend", "data", " ia ", "ia/", "(ia)", " ai ", "ai/", "intelligence artificielle", "machine learning", "llm", "genai", "devops", "devsecops", "cloud", "sre", "site reliability", "cyber", "securite informatique", "securite des systemes", "securite applicative", "systemes d'information", " si ", "dsi", "informatique", " it ", "reseau", "infrastructure", "platform", "plateforme", "automatisation", "test logiciel", "qa ", "forward deployed", "solutions engineer"],
+  "excluded_words": ["stage", "stagiaire", "internship", "intern ", "masterarbeit", "werkstudent", "cdi", "cdd", "vie ", "v.i.e", "qse", "hse", "qhse"],
+
+  "places": ["paris", "ile-de-france", "ile de france", "idf", "la defense", "courbevoie", "puteaux", "nanterre", "boulogne", "issy", "neuilly", "levallois", "clichy", "rueil", "suresnes", "saint-cloud", "meudon", "velizy", "versailles", "guyancourt", "saint-quentin-en-yvelines", "elancourt", "trappes", "plaisir", "massy", "palaiseau", "saclay", "orsay", "les ulis", "evry", "corbeil", "saint-denis", "saint-ouen", "montreuil", "noisy", "bobigny", "aubervilliers", "pantin", "ivry", "vitry", "creteil", "villejuif", "fontenay", "vincennes", "rungis", "orly", "noisiel", "marne-la-vallee", "cergy", "argenteuil", "roissy", "gennevilliers", "colombes", "asnieres", "chatillon", "montrouge", "malakoff", "clamart", "antony", "elancourt", "le plessis-robinson", "sucy"],
+  "idf_postcodes": ["75", "77", "78", "91", "92", "93", "94", "95"],
+  "keep_unknown_place": true,
+
+  "excluded_tenants": ["galileo"],
+
+  "lba": {
+    "url": "https://api.apprentissage.beta.gouv.fr/api/job/v1/search",
+    "departements": ["75", "77", "78", "91", "92", "93", "94", "95"],
+    "romes": ["M1805", "M1806", "M1810", "M1802", "M1801"],
+    "target_diploma_level": "7"
+  },
+
+  "max_notifications_per_run": 10
+}

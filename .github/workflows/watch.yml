@@ -1,0 +1,41 @@
+name: Veille alternance
+
+on:
+  schedule:
+    # Toutes les 15 minutes. GitHub peut retarder les tâches planifiées de quelques minutes.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+# Un seul passage à la fois : deux passages en même temps enverraient les mêmes alertes.
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # La mémoire du watcher (offres déjà vues) passe d'un passage à l'autre par le cache.
+      - uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - run: python3 watcher.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LBA_TOKEN: ${{ secrets.LBA_TOKEN }}
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state
+          key: state-${{ github.run_id }}
