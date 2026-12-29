@@ -32,8 +32,9 @@ main.
 5. **Il envoie une notification** par nouvelle offre, avec un bouton qui ouvre l'annonce, et ajoute
    l'offre à `state/offres.csv`, dans l'ordre des colonnes du Google Sheet de suivi.
 
-Au tout premier passage, il enregistre les offres déjà en ligne **sans notifier**, pour ne pas
-recevoir des centaines d'alertes d'un coup.
+Au premier passage réussi de chaque source, il enregistre les offres déjà en ligne **sans notifier**,
+pour ne pas recevoir des centaines d'alertes d'un coup. Une source qui a échoué jusque-là (site en
+panne, trop de requêtes) fait de même le jour où elle répond enfin.
 
 Un passage prend une vingtaine de secondes : les entreprises sont interrogées en parallèle, mais
 chaque site reçoit une seule requête à la fois, avec une pause, et le watcher attend puis réessaie

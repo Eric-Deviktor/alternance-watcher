@@ -33,6 +33,9 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           LBA_TOKEN: ${{ secrets.LBA_TOKEN }}
+          # Les sites Workday brident les serveurs partagés de GitHub : un site à la fois, et plus lentement.
+          WATCHER_WORKERS: "1"
+          WATCHER_PAUSE: "3"
 
       - uses: actions/cache/save@v4
         if: always()

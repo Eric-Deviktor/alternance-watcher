@@ -37,7 +37,9 @@ CONFIG = HERE / "config.json"
 STATE = HERE / "state" / "seen.json"
 LOG = HERE / "state" / "offres.csv"
 USER_AGENT = "alternance-watcher/1.0 (veille personnelle d'offres d'alternance)"
-PAUSE = 1.0  # secondes entre deux requêtes vers un même site
+# Secondes entre deux requêtes vers un même site, et nombre de sites interrogés en même temps.
+PAUSE = float(os.environ.get("WATCHER_PAUSE", "1.0"))
+WORKERS = int(os.environ.get("WATCHER_WORKERS", "8"))
 
 
 @dataclass
@@ -50,6 +52,11 @@ class Offer:
     url: str
     source: str
     track: str = ""
+
+    @property
+    def origin(self) -> str:
+        """La source technique : « workday:<tenant> » ou « lba »."""
+        return ":".join(self.id.split(":")[:2]) if self.id.startswith("workday:") else self.id.split(":")[0]
 
 
 # --- Texte -------------------------------------------------------------------------------------
@@ -214,15 +221,20 @@ def la_bonne_alternance(config: dict, token: str) -> list[Offer]:
 # --- État, journal, notifications --------------------------------------------------------------
 
 
-def load_state() -> dict[str, str] | None:
+def load_state() -> tuple[dict[str, str], set[str]] | None:
+    """Les offres déjà vues, et les sources qui ont déjà réussi un passage complet."""
     if not STATE.exists():
         return None
-    return json.loads(STATE.read_text(encoding="utf-8"))
+    data = json.loads(STATE.read_text(encoding="utf-8"))
+    if "seen" not in data:  # ancien format : rien que les offres vues
+        data = {"seen": data, "ready": sorted({Offer(i, "", "", "", "", "", "").origin for i in data})}
+    return data["seen"], set(data["ready"])
 
 
-def save_state(seen: dict[str, str]) -> None:
+def save_state(seen: dict[str, str], ready: set[str]) -> None:
     STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(seen, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    data = {"ready": sorted(ready), "seen": seen}
+    STATE.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def log(offers: list[Offer]) -> None:
@@ -258,20 +270,23 @@ def run(dry_run: bool) -> int:
     started = time.monotonic()
     offers: list[Offer] = []
     problems: list[str] = []
+    succeeded: set[str] = set()
 
     # Les entreprises en parallèle ; chez chacune, une requête à la fois.
     sites = [s for s in config["workday"] if s["tenant"] not in config["excluded_tenants"]]
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         futures = {pool.submit(workday, site, config): site for site in sites}
         for future in as_completed(futures):
             try:
                 offers += future.result()
+                succeeded.add(f"workday:{futures[future]['tenant']}")
             except Exception as error:  # une source en panne ne doit pas bloquer les autres
                 problems.append(f"Workday {futures[future]['company']} : {error}")
     token = os.environ.get("LBA_TOKEN")
     if token:
         try:
             offers += la_bonne_alternance(config, token)
+            succeeded.add("lba")
         except Exception as error:
             problems.append(f"La bonne alternance : {error}")
 
@@ -281,10 +296,12 @@ def run(dry_run: bool) -> int:
             offer.track = track(offer.title)
             kept.append(offer)
 
-    seen = load_state()
-    first_run = seen is None
-    seen = seen or {}
+    state = load_state()
+    seen, ready = state or ({}, set())
     new = [o for o in kept if o.id not in seen]
+    # Une source qui n'a encore jamais réussi un passage (premier lancement, ou refus du site jusqu'ici)
+    # enregistre d'abord ce qu'elle a déjà en ligne, sans alerte : sinon tout semblerait nouveau.
+    to_notify = [o for o in new if o.origin in ready]
     elapsed = time.monotonic() - started
 
     print(f"{len(offers)} offres lues, {len(kept)} gardées, {len(new)} nouvelles ({elapsed:.0f} s)")
@@ -304,24 +321,23 @@ def run(dry_run: bool) -> int:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for o in kept:
         seen.setdefault(o.id, now)
-    save_state(seen)
+    save_state(seen, ready | succeeded)
     if new:
         log(new)
 
-    if first_run:
-        print("Premier passage : les offres existantes sont enregistrées, sans notification.")
-        return 0
+    for origin in sorted(succeeded - ready):
+        print(f"Premier passage réussi pour {origin} : ses offres sont enregistrées, sans notification.")
 
     limit = config["max_notifications_per_run"]
-    for o in new[:limit]:
+    for o in to_notify[:limit]:
         notify(
             f"{o.company} : {o.title}"[:250],
             f"{o.track} · {o.place or 'lieu non précisé'} · {o.posted}\n{o.source}",
             click=o.url,
             tags=["briefcase"],
         )
-    if len(new) > limit:
-        notify("Alternance : d'autres offres", f"{len(new) - limit} autres nouvelles offres, voir state/offres.csv.")
+    if len(to_notify) > limit:
+        notify("Alternance : d'autres offres", f"{len(to_notify) - limit} autres nouvelles offres, voir state/offres.csv.")
     if problems and not new:
         print("Des sources ont échoué ; elles seront réessayées au prochain passage.", file=sys.stderr)
     return 0
